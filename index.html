@@ -1,274 +1,232 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06122a">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Business Champion of the Week</title>
-<style>
+<title>Business Champion of the Week</title><style>
 :root {
-  --navy: #06122a;
-  --gold: #ffd700;
-  --white: #ffffff;
-  --muted: #b7c3d7;
-  --green: #20c779;
+  --navy:#06122a;
+  --gold:#ffd700;
+  --white:#fff;
+  --muted:#b7c3d7;
+  --green:#20c779;
 }
-* { box-sizing: border-box; }body {
-margin: 0;
-background: var(--navy);
-color: var(--white);
-font-family: Arial, sans-serif;
-}
+* { box-sizing:border-box; }
 
-body.modal-open { overflow: hidden; }
+body {
+  margin:0;
+  background:var(--navy);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+body.modal-open { overflow:hidden; }
 
 header {
-text-align: center;
-padding: 24px 12px 16px;
+  text-align:center;
+  padding:24px 12px 16px;
 }
-
-.trophy { font-size: 38px; }
+.trophy { font-size:38px; }
 
 h1 {
-color: var(--gold);
-font-size: clamp(23px, 6vw, 34px);
-line-height: 1.2;
-margin: 8px 0;
+  color:var(--gold);
+  font-size:clamp(23px,6vw,34px);
+  line-height:1.2;
+  margin:8px 0;
 }
-
 .live {
-display: inline-block;
-margin-top: 6px;
-color: var(--green);
-font-size: 12px;
-font-weight: bold;
+  display:inline-block;
+  margin-top:6px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
 }
-
 main {
-width: 100%;
-max-width: 850px;
-margin: auto;
-padding: 12px;
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:12px;
 }
-
 .panel {
-padding: 15px;
-margin-bottom: 17px;
-border: 1px solid #293b5b;
-border-radius: 13px;
-background: #0b1b37;
+  padding:15px;
+  margin-bottom:17px;
+  border:1px solid #293b5b;
+  border-radius:13px;
+  background:#0b1b37;
 }
-
 .section-title {
-margin: 0 0 14px;
-color: var(--gold);
-font-size: 17px;
+  margin:0 0 14px;
+  color:var(--gold);
+  font-size:17px;
 }
-
 .competition-title {
-font-size: 19px;
-font-weight: bold;
-margin-bottom: 9px;
-overflow-wrap: anywhere;
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:9px;
+  overflow-wrap:anywhere;
 }
-
 .dates {
-color: var(--muted);
-font-size: 12px;
-line-height: 1.8;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
-
 .grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-gap: 14px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;
 }
-
 .business {
-min-width: 0;
-overflow: hidden;
-border: 1px solid #293b5b;
-border-radius: 13px;
-background: #0b1b37;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #293b5b;
+  border-radius:13px;
+  background:#0b1b37;
 }
-
+.business.highlighted {
+  border:2px solid var(--gold);
+  box-shadow:0 0 15px rgba(255,215,0,.25);
+}
 .image-button {
-display: block;
-width: 100%;
-padding: 0;
-border: 0;
-background: #102343;
-cursor: pointer;
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:#102343;
+  cursor:pointer;
 }
-
 .business-image {
-display: block;
-width: 100%;
-height: 190px;
-object-fit: cover;
-background: #102343;
+  display:block;
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  background:#102343;
 }
-
-.business-content { padding: 14px; }
-
-.business-name {
-margin: 0 0 8px;
-font-size: 19px;
-overflow-wrap: anywhere;
-}
-
-.description {
-margin: 0 0 13px;
-color: #d1d9e8;
-font-size: 14px;
-line-height: 1.5;
-overflow-wrap: anywhere;
-}
-
+.business-content { padding:14px; }
 .rank {
-color: var(--gold);
-font-size: 13px;
-font-weight: bold;
-margin-bottom: 12px;
+  color:var(--gold);
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:12px;
 }
-
 .action-button {
-display: block;
-width: 100%;
-padding: 13px 10px;
-border: 0;
-border-radius: 9px;
-font-size: 14px;
-font-weight: bold;
-cursor: pointer;
+  display:block;
+  width:100%;
+  padding:13px 10px;
+  border:0;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
 .support {
-background: var(--gold);
-color: var(--navy);
+  background:var(--gold);
+  color:var(--navy);
 }
-
 .support:disabled,
 .image-button:disabled {
-opacity: .7;
-cursor: wait;
+  opacity:.7;
+  cursor:wait;
 }
-
 .share {
-margin-top: 8px;
-background: #172b4b;
-color: white;
-border: 1px solid #334968;
+  margin-top:8px;
+  background:#172b4b;
+  color:white;
+  border:1px solid #334968;
 }
-
 .message {
-min-height: 16px;
-margin-top: 8px;
-color: var(--muted);
-font-size: 12px;
-line-height: 1.4;
-overflow-wrap: anywhere;
+  min-height:16px;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
 }
-
-.empty,
-.error {
-text-align: center;
-color: var(--muted);
-padding: 20px 8px;
-font-size: 14px;
+.empty,.error {
+  text-align:center;
+  color:var(--muted);
+  padding:20px 8px;
+  font-size:14px;
 }
-
-.error { color: #ff9a9a; }
-
+.error { color:#ff9a9a; }
 .retry {
-margin-top: 10px;
-background: var(--gold);
-color: var(--navy);
+  margin-top:10px;
+  background:var(--gold);
+  color:var(--navy);
 }
-
 footer {
-padding: 20px 10px;
-text-align: center;
-color: var(--muted);
-font-size: 11px;
+  padding:20px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
 }
-
 footer a {
-color: var(--gold);
-text-decoration: none;
+  color:var(--gold);
+  text-decoration:none;
 }
 
-/* FULL-SCREEN PICTURE */
 #pictureModal {
-position: fixed;
-inset: 0;
-z-index: 9999;
-display: none;
-align-items: center;
-justify-content: center;
-background: rgba(0, 0, 0, .97);
-padding: 16px;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.97);
+  padding:16px;
 }
-
-#pictureModal.open { display: flex; }
-
+#pictureModal.open { display:flex; }
 #fullPicture {
-display: block;
-max-width: 100%;
-max-height: 88vh;
-object-fit: contain;
-border-radius: 8px;
+  display:block;
+  max-width:100%;
+  max-height:88vh;
+  object-fit:contain;
+  border-radius:8px;
 }
-
 #closePicture {
-position: absolute;
-top: 15px;
-right: 15px;
-z-index: 3;
-width: 44px;
-height: 44px;
-border: 1px solid #555;
-border-radius: 50%;
-background: #172b4b;
-color: white;
-font-size: 27px;
-cursor: pointer;
+  position:absolute;
+  top:15px;
+  right:15px;
+  z-index:3;
+  width:44px;
+  height:44px;
+  border:1px solid #555;
+  border-radius:50%;
+  background:#172b4b;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
 }
-
 #countdownOverlay {
-position: absolute;
-left: 0;
-right: 0;
-bottom: 8%;
-text-align: center;
-pointer-events: none;
-padding: 10px;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:8%;
+  text-align:center;
+  pointer-events:none;
+  padding:10px;
 }
-
 #countdownLabel {
-font-size: 14px;
-font-weight: bold;
-color: white;
-text-shadow: 0 2px 6px black;
+  font-size:14px;
+  font-weight:bold;
+  color:white;
+  text-shadow:0 2px 6px black;
 }
-
 #countdownNumber {
-margin-top: 5px;
-font-size: 54px;
-font-weight: bold;
-color: var(--gold);
-text-shadow: 0 2px 8px black;
+  margin-top:5px;
+  font-size:54px;
+  font-weight:bold;
+  color:var(--gold);
+  text-shadow:0 2px 8px black;
 }
-
 #modalMessage {
-margin-top: 8px;
-font-size: 14px;
-font-weight: bold;
-color: var(--gold);
-text-shadow: 0 2px 6px black;
+  margin-top:8px;
+  font-size:14px;
+  font-weight:bold;
+  color:var(--gold);
+  text-shadow:0 2px 6px black;
 }
-
-[hidden] { display: none !important; }
+[hidden] { display:none !important; }
 </style></head><body><header>
-
   <div class="trophy">🏆</div>
   <h1>BUSINESS CHAMPION<br>OF THE WEEK</h1>
   <div id="liveStatus" class="live">CHECKING COMPETITION...</div>
@@ -276,35 +234,33 @@ text-shadow: 0 2px 6px black;
   <section id="competitionPanel" class="panel" hidden>
     <div id="competitionTitle" class="competition-title"></div>
     <div id="competitionDates" class="dates"></div>
-  </section>
-  <section class="panel">
-    <h2 class="section-title">PARTICIPATING BUSINESSES</h2>
-    <div id="businessGrid" class="grid">
-      <div class="empty">Loading businesses...</div>
-    </div>
-    <div id="pageMessage" class="message"></div>
-    <button id="retryButton"
-      class="action-button retry"
-      type="button"
-      hidden>
-      TRY AGAIN
-    </button>
+  </section>  <section class="panel">
+    <h2 class="section-title">PARTICIPATING BUSINESSES</h2><div id="businessGrid" class="grid">
+  <div class="empty">Loading businesses...</div>
+</div>
+
+<div id="pageMessage" class="message"></div>
+
+<button id="retryButton"
+  class="action-button retry"
+  type="button"
+  hidden>
+  TRY AGAIN
+</button>
+
   </section>
 </main><footer>
   <a href="https://kulzzyradio.com"
      target="_blank"
      rel="noopener">KULZZY RADIO</a>
-</footer><!-- FULL-SCREEN PICTURE AND COUNTDOWN --><div id="pictureModal"
+</footer><div id="pictureModal"
      role="dialog"
      aria-modal="true"
-     aria-label="Business picture and vote countdown">
-  <button id="closePicture"
-    type="button"
-    aria-label="Close picture">×</button><img id="fullPicture"
-src=""
-alt="Business picture">
+     aria-label="Business picture and vote countdown"><button id="closePicture"
+type="button"
+aria-label="Close picture">×</button>
 
-  <div id="countdownOverlay">
+  <img id="fullPicture" src="" alt="Business picture">  <div id="countdownOverlay">
     <div id="countdownLabel">VOTE COUNTDOWN</div>
     <div id="countdownNumber">5</div>
     <div id="modalMessage"></div>
@@ -312,7 +268,7 @@ alt="Business picture">
 </div><script>
 "use strict";
 
-/* SUPABASE CONNECTION — KEEP THESE SETTINGS */
+/* SUPABASE CONNECTION */
 const SUPABASE_URL =
   "https://qliohhpxpcybawkkuwra.supabase.co";
 
@@ -341,8 +297,8 @@ let activeVote = false;
 
 function requestHeaders(extra = {}) {
   return {
-    apikey: SUPABASE_KEY,
-    Authorization: "Bearer " + SUPABASE_KEY,
+    apikey:SUPABASE_KEY,
+    Authorization:"Bearer " + SUPABASE_KEY,
     ...extra
   };
 }
@@ -350,7 +306,7 @@ function requestHeaders(extra = {}) {
 async function request(path, options = {}) {
   const response = await fetch(API + path, {
     ...options,
-    headers: requestHeaders(options.headers || {})
+    headers:requestHeaders(options.headers || {})
   });
 
   const text = await response.text();
@@ -363,24 +319,26 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok) {
+    const detail =
+      result && typeof result === "object"
+        ? result.message || result.details || result.hint || result.error
+        : result;
+
     throw new Error(
-      result && result.message
-        ? result.message
-        : "Database request failed"
+      detail || "Database request failed. HTTP " + response.status
     );
   }
 
   return result;
 }
 
-/* CORRECTED HTML ESCAPING FUNCTION */
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[char]);
 }
 
@@ -394,11 +352,11 @@ function formatDate(value) {
   }
 
   return date.toLocaleString(undefined, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit"
+    day:"numeric",
+    month:"short",
+    year:"numeric",
+    hour:"numeric",
+    minute:"2-digit"
   });
 }
 
@@ -421,7 +379,7 @@ function getVisitorKey() {
 
     if (!key) {
       key = createVisitorKey();
-      localStorage.setItem(keyName, key);
+      localStorage.setItem(keyName,key);
     }
 
     return key;
@@ -430,6 +388,7 @@ function getVisitorKey() {
   }
 }
 
+/* READ VOTE COUNTS */
 function getVoteCount(businessId) {
   const row = leaderboard.find(item =>
     String(
@@ -457,112 +416,83 @@ function getVoteCount(businessId) {
   return Number.isFinite(number) ? number : 0;
 }
 
-/* PUBLIC DISPLAY — PICTURES ONLY, WITH EXISTING VOTE COUNTS */
-function renderBusinesses() {
-  if (!businesses.length) {
-    grid.innerHTML =
-      '<div class="empty">No participating pictures yet.</div>';
-    return;
-  }
+/*
+  COMPETITION SELECTION
 
-  const sorted = [...businesses].sort((a, b) =>
-    getVoteCount(b.id) - getVoteCount(a.id)
-  );
+  Instead of filtering the database by status and dates simultaneously,
+  retrieve competition records and check their status and dates here.
+*/
+function selectActiveCompetition(rows) {
+  const now = Date.now();
 
-  grid.innerHTML = sorted.map((business, index) => {
-    const id = escapeHTML(business.id);
-    const image = escapeHTML(business.image_url);
+  const eligible = (rows || []).filter(item => {
+    const status = String(item.status || "")
+      .trim()
+      .toLowerCase();
 
-    return `
-      <article class="business">
-        <button type="button"
-          class="image-button"
-          data-picture-id="${id}"
-          aria-label="Open picture and vote">
-          <img class="business-image"
-            src="${image}"
-            alt="Participating business picture"
-            loading="lazy"
-            onerror="this.closest('.business').style.display='none'">
-        </button>
+    const closedStatuses = [
+      "closed",
+      "completed",
+      "cancelled",
+      "canceled",
+      "ended",
+      "winner_declared"
+    ];
 
-        <div class="business-content">
-          <div class="rank">
-            RANK: #${index + 1}
-            &nbsp; · &nbsp; VOTES: ${getVoteCount(business.id)}
-          </div>
+    if (closedStatuses.includes(status)) return false;
 
-          <button type="button"
-            class="action-button support"
-            data-vote-id="${id}"
-            ${!currentCompetition ? "disabled" : ""}>
-            TAP THE PICTURE TO VOTE
-          </button>
+    const start = item.starts_at
+      ? new Date(item.starts_at).getTime()
+      : null;
 
-          <div class="message"
-            id="message-${id}"
-            aria-live="polite"></div>
+    const end = item.ends_at
+      ? new Date(item.ends_at).getTime()
+      : null;
 
-          <button type="button"
-            class="action-button share"
-            data-share-id="${id}">
-            SHARE PICTURE
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
+    if (start !== null && Number.isFinite(start) && now < start) {
+      return false;
+    }
 
-  grid.querySelectorAll("[data-picture-id]").forEach(button => {
-    button.addEventListener("click", () => {
-      const business = businesses.find(item =>
-        String(item.id) === button.dataset.pictureId
-      );
+    if (end !== null && Number.isFinite(end) && now > end) {
+      return false;
+    }
 
-      if (business) {
-        openPictureAndVote(business);
-      }
-    });
+    const activeStatuses = [
+      "active",
+      "open",
+      "live",
+      "ongoing",
+      "running"
+    ];
+
+    const statusIsActive = activeStatuses.includes(status);
+
+    const datesAreCurrent =
+      start !== null &&
+      end !== null &&
+      Number.isFinite(start) &&
+      Number.isFinite(end) &&
+      now >= start &&
+      now <= end;
+
+    return statusIsActive || datesAreCurrent;
   });
 
-  grid.querySelectorAll("[data-vote-id]").forEach(button => {
-    button.addEventListener("click", () => {
-      const business = businesses.find(item =>
-        String(item.id) === button.dataset.voteId
-      );
-
-      if (business) {
-        const message = document.getElementById(
-          "message-" + business.id
-        );
-
-        if (message) {
-          message.textContent =
-            "Please tap the picture above to vote.";
-        }
-      }
-    });
+  eligible.sort((a,b) => {
+    const aDate = new Date(a.starts_at || 0).getTime() || 0;
+    const bDate = new Date(b.starts_at || 0).getTime() || 0;
+    return bDate - aDate;
   });
 
-  grid.querySelectorAll("[data-share-id]").forEach(button => {
-    button.addEventListener("click", () => {
-      shareBusiness(button.dataset.shareId);
-    });
-  });
+  return eligible.length ? eligible[0] : null;
 }
 
 async function loadCompetition() {
-  const now = new Date().toISOString();
-
   const rows = await request(
-    "/bc_competitions?select=id,title,starts_at,ends_at,status,winner_business_id" +
-    "&status=eq.active" +
-    "&starts_at=lte." + encodeURIComponent(now) +
-    "&ends_at=gte." + encodeURIComponent(now) +
-    "&order=starts_at.desc&limit=1"
+    "/bc_competitions?select=*&order=starts_at.desc&limit=100"
   );
 
-  currentCompetition = rows?.length ? rows[0] : null;
+  currentCompetition = selectActiveCompetition(rows);
 
   const panel = document.getElementById("competitionPanel");
 
@@ -584,29 +514,119 @@ async function loadCompetition() {
   liveStatus.textContent = "● COMPETITION LIVE";
 }
 
+/* LOAD PARTICIPATING PICTURES */
 async function loadBusinesses() {
   businesses = await request(
     "/bc_businesses?select=id,business_name,whatsapp_number,description,image_url,advertisement_url,is_active,created_at" +
     "&is_active=eq.true&order=created_at.desc&limit=100"
   );
 
-  /* Only records with uploaded pictures are shown publicly. */
-  businesses = businesses.filter(business =>
-    business.image_url && String(business.image_url).trim() !== ""
+  businesses = (businesses || []).filter(business =>
+    business.image_url &&
+    String(business.image_url).trim() !== ""
   );
 
   try {
     leaderboard = await request(
       "/bc_leaderboard?select=*&limit=500"
-    );
+    ) || [];
   } catch (error) {
-    console.error("Leaderboard load failed");
+    console.error("Leaderboard load failed:",error);
     leaderboard = [];
   }
 
   renderBusinesses();
 }
 
+/* PUBLIC DISPLAY: PICTURES ONLY */
+function renderBusinesses() {
+  if (!businesses.length) {
+    grid.innerHTML =
+      '<div class="empty">No participating pictures yet.</div>';
+    return;
+  }
+
+  const sorted = [...businesses].sort((a,b) =>
+    getVoteCount(b.id) - getVoteCount(a.id)
+  );
+
+  grid.innerHTML = sorted.map((business,index) => {
+    const id = escapeHTML(business.id);
+    const image = escapeHTML(business.image_url);
+
+    return `
+      <article class="business" id="business-${id}">
+        <button type="button"
+          class="image-button"
+          data-picture-id="${id}"
+          aria-label="Open picture and vote">
+
+          <img class="business-image"
+            src="${image}"
+            alt="Participating business picture"
+            loading="lazy"
+            onerror="this.closest('.business').style.display='none'">
+        </button>
+
+        <div class="business-content">
+
+          <div class="rank">
+            RANK: #${index + 1}
+            &nbsp; · &nbsp; VOTES: ${getVoteCount(business.id)}
+          </div>
+
+          <button type="button"
+            class="action-button support"
+            data-vote-id="${id}"
+            ${!currentCompetition ? "disabled" : ""}>
+            TAP THE PICTURE TO VOTE
+          </button>
+
+          <div class="message"
+            id="message-${id}"
+            aria-live="polite"></div>
+
+          <button type="button"
+            class="action-button share"
+            data-share-id="${id}">
+            SHARE PICTURE
+          </button>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-picture-id]").forEach(button => {
+    button.addEventListener("click",() => {
+      const business = businesses.find(item =>
+        String(item.id) === button.dataset.pictureId
+      );
+
+      if (business) openPictureAndVote(business);
+    });
+  });
+
+  grid.querySelectorAll("[data-vote-id]").forEach(button => {
+    button.addEventListener("click",() => {
+      const business = businesses.find(item =>
+        String(item.id) === button.dataset.voteId
+      );
+
+      if (business) openPictureAndVote(business);
+    });
+  });
+
+  grid.querySelectorAll("[data-share-id]").forEach(button => {
+    button.addEventListener("click",() => {
+      shareBusiness(button.dataset.shareId);
+    });
+  });
+
+  openSharedPicture();
+}
+
+/* MAIN PAGE LOADER */
 async function loadPage() {
   if (loading) return;
 
@@ -619,24 +639,28 @@ async function loadPage() {
     await loadBusinesses();
 
     if (!currentCompetition) {
-      pageMessage.textContent = "No active competition right now.";
+      pageMessage.textContent =
+        "No active competition was found. Please check the competition settings.";
     }
   } catch (error) {
-    console.error(error);
+    console.error("Page loading error:",error);
 
-    pageMessage.textContent = "Could not load data. Try again later.";
+    pageMessage.textContent = error.message ||
+      "Could not load data. Please try again.";
+
     retryButton.hidden = false;
 
     if (!businesses.length) {
       grid.innerHTML =
-        '<div class="error">Businesses could not be loaded.</div>';
+        '<div class="error">Businesses could not be loaded. ' +
+        escapeHTML(error.message) + '</div>';
     }
   } finally {
     loading = false;
   }
 }
 
-/* OPEN PICTURE — IT STAYS OPEN UNTIL THE VISITOR CLOSES IT */
+/* PICTURE MODAL */
 function showModal(imageUrl) {
   fullPicture.src = imageUrl;
   countdownNumber.textContent = "5";
@@ -655,42 +679,87 @@ function hideModal() {
   fullPicture.src = "";
 }
 
-closePicture.addEventListener("click", hideModal);
+closePicture.addEventListener("click",hideModal);
 
-pictureModal.addEventListener("click", event => {
-  if (event.target === pictureModal) {
-    hideModal();
-  }
+pictureModal.addEventListener("click",event => {
+  if (event.target === pictureModal) hideModal();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    hideModal();
-  }
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") hideModal();
 });
 
 async function openPictureAndVote(business) {
   if (!business.image_url || activeVote) return;
 
   showModal(business.image_url);
-
-  await voteForBusiness(business, true);
+  await voteForBusiness(business,true);
 }
 
-async function voteForBusiness(business, useModal) {
+/*
+  EXTRACT SESSION ID FROM DIFFERENT POSSIBLE RPC RESPONSE FORMATS.
+*/
+function extractSessionId(result) {
+  if (typeof result === "string") {
+    return result;
+  }
+
+  if (Array.isArray(result)) {
+    return extractSessionId(result[0]);
+  }
+
+  if (result && typeof result === "object") {
+    return (
+      result.session_id ??
+      result.id ??
+      result.bc_start_click ??
+      result.start_click ??
+      result.session ??
+      null
+    );
+  }
+
+  return null;
+}
+
+/*
+  DETECT ONLY EXPLICIT VOTE FAILURE.
+
+  A successful HTTP response with an empty body is not automatically
+  considered a failure.
+*/
+function explicitlyFailed(result) {
+  if (result === false || result === "false") return true;
+
+  if (Array.isArray(result)) {
+    if (!result.length) return false;
+    return result.some(item => explicitlyFailed(item));
+  }
+
+  if (result && typeof result === "object") {
+    if (result.success === false) return true;
+    if (result.valid === false) return true;
+    if (result.completed === false) return true;
+    if (result.bc_complete_click === false) return true;
+  }
+
+  return false;
+}
+
+/* VOTING */
+async function voteForBusiness(business,useModal) {
   if (activeVote) return;
 
   if (!currentCompetition) {
+    const text = "There is no active competition available for voting.";
+
     if (useModal) {
-      modalMessage.textContent = "Try again later";
+      modalMessage.textContent = text;
     } else {
       const message = document.getElementById(
         "message-" + business.id
       );
-
-      if (message) {
-        message.textContent = "Try again later";
-      }
+      if (message) message.textContent = text;
     }
 
     return;
@@ -705,75 +774,71 @@ async function voteForBusiness(business, useModal) {
     )
   ];
 
-  buttons.forEach(button => {
-    button.disabled = true;
-  });
+  buttons.forEach(button => button.disabled = true);
 
   const message = document.getElementById(
     "message-" + business.id
   );
 
   try {
-    const started = await request("/rpc/bc_start_click", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
+    if (useModal) {
+      modalMessage.textContent = "Connecting to voting system...";
+    } else if (message) {
+      message.textContent = "Connecting to voting system...";
+    }
+
+    const started = await request("/rpc/bc_start_click",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Prefer":"return=representation"
       },
-      body: JSON.stringify({
-        p_competition_id: currentCompetition.id,
-        p_business_id: business.id,
-        p_visitor_key: getVisitorKey()
+      body:JSON.stringify({
+        p_competition_id:currentCompetition.id,
+        p_business_id:business.id,
+        p_visitor_key:getVisitorKey()
       })
     });
 
-    const sessionId =
-      typeof started === "string"
-        ? started
-        : Array.isArray(started)
-          ? started[0]
-          : started?.id ?? started?.session_id;
+    const sessionId = extractSessionId(started);
 
     if (!sessionId) {
-      throw new Error("Tracking session unavailable");
+      throw new Error(
+        "The voting system did not return a session ID."
+      );
     }
 
-    for (let seconds = 5; seconds >= 0; seconds--) {
+    for (let seconds = 5; seconds >= 1; seconds--) {
       if (useModal) {
+        countdownLabel.textContent = "VOTE COUNTDOWN";
         countdownNumber.textContent = String(seconds);
+        modalMessage.textContent = "Please wait...";
       } else if (message) {
         message.textContent = "VOTE COUNTDOWN: " + seconds;
       }
 
-      if (seconds > 0) {
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      }
+      await new Promise(resolve => setTimeout(resolve,1000));
     }
 
-    const completed = await request("/rpc/bc_complete_click", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
+    const completed = await request("/rpc/bc_complete_click",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Prefer":"return=representation"
       },
-      body: JSON.stringify({
-        p_session_id: sessionId
+      body:JSON.stringify({
+        p_session_id:sessionId
       })
     });
 
-    const valid =
-      completed === true ||
-      completed === "true" ||
-      (Array.isArray(completed) && completed[0] === true);
-
-    if (!valid) {
-      throw new Error("Vote not confirmed");
+    if (explicitlyFailed(completed)) {
+      throw new Error("The voting system did not confirm this vote.");
     }
 
     if (useModal) {
       countdownLabel.textContent = "VOTE RECORDED";
       countdownNumber.textContent = "✓";
-      modalMessage.textContent = "";
+      modalMessage.textContent = "Thank you for voting!";
     } else if (message) {
       message.textContent = "Vote recorded successfully!";
     }
@@ -781,14 +846,17 @@ async function voteForBusiness(business, useModal) {
     await refreshLeaderboard();
 
   } catch (error) {
-    console.error("Vote request failed:", error);
+    console.error("Vote request failed:",error);
+
+    const errorText = error.message ||
+      "Your vote could not be recorded.";
 
     if (useModal) {
-      countdownLabel.textContent = "";
-      countdownNumber.textContent = "";
-      modalMessage.textContent = "Try again later";
+      countdownLabel.textContent = "VOTING ERROR";
+      countdownNumber.textContent = "!";
+      modalMessage.textContent = errorText;
     } else if (message) {
-      message.textContent = "Try again later";
+      message.textContent = errorText;
     }
 
   } finally {
@@ -800,61 +868,134 @@ async function voteForBusiness(business, useModal) {
   }
 }
 
+/* REFRESH VOTE COUNTS */
 async function refreshLeaderboard() {
   try {
     leaderboard = await request(
       "/bc_leaderboard?select=*&limit=500"
-    );
+    ) || [];
 
     renderBusinesses();
   } catch (error) {
-    console.error("Vote count refresh failed");
+    console.error("Vote count refresh failed:",error);
   }
 }
 
-/* BUSINESS PICTURE SHARING — KULZZY RADIO APP LINK */
+/*
+  SHARING
+
+  The link points to the actual page currently displaying the pictures.
+  It includes the selected business ID.
+*/
 async function shareBusiness(businessId) {
   const business = businesses.find(item =>
     String(item.id) === String(businessId)
   );
 
-  if (!business) return;
+  if (!business) {
+    alert("This picture could not be found.");
+    return;
+  }
 
-  const appURL = new URL(
-    "https://kulzzy-radio-main-app.pages.dev/"
-  );
+  const shareURL = new URL(window.location.href);
 
-  appURL.searchParams.set("business", business.id);
-  appURL.searchParams.set("title", "Business Champion Picture");
+  shareURL.searchParams.set("business",String(business.id));
+  shareURL.hash = "";
 
-  const businessLink = appURL.toString();
+  const businessLink = shareURL.toString();
 
   const data = {
-    title: "Business Champion of the Week",
-    text: "View and support this picture in Business Champion of the Week on Kulzzy Radio!",
-    url: businessLink
+    title:"Business Champion of the Week",
+    text:"View and support this participating picture in Business Champion of the Week on Kulzzy Radio!",
+    url:businessLink
   };
 
   try {
     if (navigator.share) {
       await navigator.share(data);
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(
-        data.text + " " + data.url
-      );
-
-      alert("Picture link copied.");
-    } else {
-      prompt("Copy this link:", businessLink);
+      return;
     }
   } catch (error) {
-    if (error.name !== "AbortError") {
-      prompt("Copy this link:", businessLink);
-    }
+    if (error.name === "AbortError") return;
   }
+
+  try {
+    await navigator.clipboard.writeText(
+      data.text + "\n" + businessLink
+    );
+
+    alert("Picture link copied successfully:\n\n" + businessLink);
+    return;
+  } catch (error) {
+    console.error("Clipboard unavailable:",error);
+  }
+
+  const copyArea = document.createElement("textarea");
+  copyArea.value = businessLink;
+  copyArea.style.position = "fixed";
+  copyArea.style.opacity = "0";
+  document.body.appendChild(copyArea);
+  copyArea.select();
+
+  try {
+    document.execCommand("copy");
+    alert("Picture link copied successfully:\n\n" + businessLink);
+  } catch {
+    prompt("Copy and share this picture link:",businessLink);
+  }
+
+  copyArea.remove();
 }
 
-retryButton.addEventListener("click", loadPage);
+/*
+  OPEN THE PICTURE IDENTIFIED IN A SHARED LINK.
 
+  This displays the correct picture without automatically voting
+  on behalf of the person who received the link.
+*/
+function openSharedPicture() {
+  const params = new URLSearchParams(window.location.search);
+  const businessId = params.get("business");
+
+  if (!businessId) return;
+
+  const business = businesses.find(item =>
+    String(item.id) === String(businessId)
+  );
+
+  if (!business) {
+    pageMessage.textContent =
+      "The shared picture could not be found.";
+    return;
+  }
+
+  const card = document.getElementById(
+    "business-" + business.id
+  );
+
+  if (card) {
+    card.classList.add("highlighted");
+
+    setTimeout(() => {
+      card.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+    },300);
+  }
+
+  showModal(business.image_url);
+
+  countdownLabel.textContent = "SHARED BUSINESS PICTURE";
+  countdownNumber.textContent = "";
+  modalMessage.textContent =
+    "Tap the picture card to vote.";
+}
+
+/* RETRY */
+retryButton.addEventListener("click",loadPage);
+
+/* START */
 loadPage();
-</script></body></html>
+</script></body>
+</html>
