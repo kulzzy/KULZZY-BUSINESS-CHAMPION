@@ -1,13 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06122a">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Business Champion of the Week</title>
-
-<style>
+<title>Business Champion of the Week</title><style>
 :root {
   --navy: #06122a;
   --gold: #ffd700;
@@ -16,9 +13,7 @@
   --green: #20c779;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,18 +22,14 @@ body {
   font-family: Arial, sans-serif;
 }
 
-body.modal-open {
-  overflow: hidden;
-}
+body.modal-open { overflow: hidden; }
 
 header {
   text-align: center;
   padding: 24px 12px 16px;
 }
 
-.trophy {
-  font-size: 38px;
-}
+.trophy { font-size: 38px; }
 
 h1 {
   color: var(--gold);
@@ -120,9 +111,7 @@ main {
   background: #102343;
 }
 
-.business-content {
-  padding: 14px;
-}
+.business-content { padding: 14px; }
 
 .business-name {
   margin: 0 0 8px;
@@ -191,9 +180,7 @@ main {
   font-size: 14px;
 }
 
-.error {
-  color: #ff9a9a;
-}
+.error { color: #ff9a9a; }
 
 .retry {
   margin-top: 10px;
@@ -225,9 +212,7 @@ footer a {
   padding: 16px;
 }
 
-#pictureModal.open {
-  display: flex;
-}
+#pictureModal.open { display: flex; }
 
 #fullPicture {
   display: block;
@@ -285,72 +270,51 @@ footer a {
   text-shadow: 0 2px 6px black;
 }
 
-[hidden] {
-  display: none !important;
-}
-</style>
-</head>
-
-<body>
-
-<header>
+[hidden] { display: none !important; }
+</style></head><body><header>
   <div class="trophy">🏆</div>
   <h1>BUSINESS CHAMPION<br>OF THE WEEK</h1>
   <div id="liveStatus" class="live">CHECKING COMPETITION...</div>
-</header>
-
-<main>
+</header><main>
   <section id="competitionPanel" class="panel" hidden>
     <div id="competitionTitle" class="competition-title"></div>
     <div id="competitionDates" class="dates"></div>
+  </section>  <section class="panel">
+    <h2 class="section-title">PARTICIPATING BUSINESSES</h2><div id="businessGrid" class="grid">
+  <div class="empty">Loading businesses...</div>
+</div>
+
+<div id="pageMessage" class="message"></div>
+
+<button id="retryButton"
+  class="action-button retry"
+  type="button"
+  hidden>
+  TRY AGAIN
+</button>
+
   </section>
-
-  <section class="panel">
-    <h2 class="section-title">PARTICIPATING BUSINESSES</h2>
-
-    <div id="businessGrid" class="grid">
-      <div class="empty">Loading businesses...</div>
-    </div>
-
-    <div id="pageMessage" class="message"></div>
-
-    <button id="retryButton"
-      class="action-button retry"
-      type="button"
-      hidden>
-      TRY AGAIN
-    </button>
-  </section>
-</main>
-
-<footer>
+</main><footer>
   <a href="https://kulzzyradio.com"
      target="_blank"
      rel="noopener">KULZZY RADIO</a>
-</footer>
-
-<!-- FULL-SCREEN PICTURE AND COUNTDOWN -->
-<div id="pictureModal"
+</footer><!-- FULL-SCREEN PICTURE AND COUNTDOWN --><div id="pictureModal"
      role="dialog"
      aria-modal="true"
-     aria-label="Business picture and vote countdown">
+     aria-label="Business picture and vote countdown"><button id="closePicture"
+type="button"
+aria-label="Close picture">×</button>
 
-  <button id="closePicture"
-          type="button"
-          aria-label="Close picture">×</button>
-
-  <img id="fullPicture"
-       src=""
-       alt="Business picture">
+<img id="fullPicture"
+src=""
+alt="Business picture">
 
   <div id="countdownOverlay">
     <div id="countdownLabel">VOTE COUNTDOWN</div>
     <div id="countdownNumber">5</div>
     <div id="modalMessage"></div>
   </div>
-</div>
-
-<script>
+</div><script>
 "use strict";
 
 /* SUPABASE CONNECTION — KEEP THESE SETTINGS */
@@ -698,10 +662,6 @@ function showModal(imageUrl) {
 }
 
 function hideModal() {
-  /*
-    Do not close the picture while the vote countdown
-    and confirmation request are still running.
-  */
   if (activeVote) return;
 
   pictureModal.classList.remove("open");
@@ -711,14 +671,12 @@ function hideModal() {
 
 closePicture.addEventListener("click", hideModal);
 
-/* Allow the visitor to close by tapping outside the picture. */
 pictureModal.addEventListener("click", event => {
   if (event.target === pictureModal) {
     hideModal();
   }
 });
 
-/* Escape key can also close the picture after voting ends. */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     hideModal();
@@ -770,9 +728,6 @@ async function voteForBusiness(business, useModal) {
   );
 
   try {
-    /*
-      Start the vote-tracking session in Supabase.
-    */
     const started = await request("/rpc/bc_start_click", {
       method: "POST",
       headers: {
@@ -797,9 +752,6 @@ async function voteForBusiness(business, useModal) {
       throw new Error("Tracking session unavailable");
     }
 
-    /*
-      Display the countdown from 5 to 0.
-    */
     for (let seconds = 5; seconds >= 0; seconds--) {
       if (useModal) {
         countdownNumber.textContent = String(seconds);
@@ -812,9 +764,6 @@ async function voteForBusiness(business, useModal) {
       }
     }
 
-    /*
-      Complete the vote using the existing Supabase RPC.
-    */
     const completed = await request("/rpc/bc_complete_click", {
       method: "POST",
       headers: {
@@ -843,10 +792,6 @@ async function voteForBusiness(business, useModal) {
       message.textContent = "Vote recorded successfully!";
     }
 
-    /*
-      Refresh the ranking, but DO NOT close the picture.
-      The visitor must close it manually.
-    */
     await refreshLeaderboard();
 
   } catch (error) {
@@ -859,10 +804,6 @@ async function voteForBusiness(business, useModal) {
     } else if (message) {
       message.textContent = "Try again later";
     }
-
-    /*
-      On failure, the full-screen picture also stays open.
-    */
 
   } finally {
     activeVote = false;
@@ -885,6 +826,7 @@ async function refreshLeaderboard() {
   }
 }
 
+/* BUSINESS SHARING — KULZZY RADIO APP LINK */
 async function shareBusiness(businessId) {
   const business = businesses.find(item =>
     String(item.id) === String(businessId)
@@ -892,11 +834,20 @@ async function shareBusiness(businessId) {
 
   if (!business) return;
 
+  const appURL = new URL(
+    "https://kulzzy-radio-main-app.pages.dev/"
+  );
+
+  appURL.searchParams.set("business", business.id);
+  appURL.searchParams.set("title", business.business_name);
+
+  const businessLink = appURL.toString();
+
   const data = {
     title: business.business_name,
-    text: "Vote for " + business.business_name +
-      " in Business Champion of the Week!",
-    url: location.href
+    text: "View and support " + business.business_name +
+      " in Business Champion of the Week on Kulzzy Radio!",
+    url: businessLink
   };
 
   try {
@@ -909,11 +860,11 @@ async function shareBusiness(businessId) {
 
       alert("Business link copied.");
     } else {
-      prompt("Copy this link:", location.href);
+      prompt("Copy this link:", businessLink);
     }
   } catch (error) {
     if (error.name !== "AbortError") {
-      prompt("Copy this link:", location.href);
+      prompt("Copy this link:", businessLink);
     }
   }
 }
@@ -921,7 +872,5 @@ async function shareBusiness(businessId) {
 retryButton.addEventListener("click", loadPage);
 
 loadPage();
-</script>
-
-</body>
+</script></body>
 </html>
