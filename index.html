@@ -1,53 +1,817 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Kulzzy Business Champion</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Kulzzy Business Champion</title>
+
 <style>
-:root{--navy:#071426;--panel:#102542;--gold:#ffd700;--white:#fff;--muted:#bdc9d8}
-*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,sans-serif}header{text-align:center;padding:28px 14px;background:linear-gradient(135deg,#06101f,#142d4d);border-bottom:2px solid var(--gold)}header h1{color:var(--gold);font-size:clamp(24px,5vw,38px);margin:8px 0}header p{color:var(--muted);margin:8px}.wrap{max-width:1100px;margin:auto;padding:18px}.notice,.box{background:var(--panel);border:1px solid #294563;border-radius:15px;padding:18px;margin:16px 0}.notice{text-align:center}.gold{color:var(--gold)}button,.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--gold);color:#071426;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{background:#102542;border:1px solid #294563;border-radius:14px;overflow:hidden}.card img{width:100%;height:210px;object-fit:cover;cursor:pointer}.cardbody{padding:14px}.card h3{color:var(--gold);margin:4px 0 9px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.rank{color:var(--gold);font-weight:bold}.share{background:#fff;color:#071426;margin-top:8px}input,textarea{width:100%;padding:12px;margin:7px 0 13px;border-radius:8px;border:1px solid #45617f;background:#071426;color:white}label{font-weight:bold;font-size:14px}form{max-width:650px;margin:auto}.hidden{display:none!important}#modal{position:fixed;inset:0;background:#000e;z-index:5;display:none;align-items:center;justify-content:center;padding:12px}#modal img{max-width:95vw;max-height:78vh;object-fit:contain}#modal .inner{text-align:center}#count{color:var(--gold);font-size:24px;font-weight:bold}footer{text-align:center;color:var(--muted);padding:25px}
-</style></head><body>
-<header><div class="gold">KULZZY RADIO NETWORK</div><h1>BUSINESS CHAMPION</h1><p>Promote your business. Get noticed. Become the Champion.</p></header>
+:root{
+--navy:#071426;
+--panel:#102542;
+--gold:#ffd700;
+--white:#fff;
+--muted:#bdc9d8
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--navy);
+color:var(--white);
+font-family:Arial,sans-serif
+}
+
+header{
+text-align:center;
+padding:28px 14px;
+background:linear-gradient(135deg,#06101f,#142d4d);
+border-bottom:2px solid var(--gold)
+}
+
+header h1{
+color:var(--gold);
+font-size:clamp(24px,5vw,38px);
+margin:8px 0
+}
+
+header p{
+color:var(--muted);
+margin:8px
+}
+
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:18px
+}
+
+.notice,.box{
+background:var(--panel);
+border:1px solid #294563;
+border-radius:15px;
+padding:18px;
+margin:16px 0
+}
+
+.notice{text-align:center}
+
+.gold{color:var(--gold)}
+
+button,.btn{
+border:0;
+border-radius:9px;
+padding:12px 17px;
+background:var(--gold);
+color:#071426;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+display:inline-block
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px
+}
+
+.card{
+background:#102542;
+border:1px solid #294563;
+border-radius:14px;
+overflow:hidden;
+transition:border-color .3s,box-shadow .3s
+}
+
+.card img{
+width:100%;
+height:210px;
+object-fit:cover;
+cursor:pointer
+}
+
+.cardbody{padding:14px}
+
+.card h3{
+color:var(--gold);
+margin:4px 0 9px
+}
+
+.muted{
+color:var(--muted);
+font-size:14px;
+line-height:1.5
+}
+
+.rank{
+color:var(--gold);
+font-weight:bold
+}
+
+.share{
+background:#fff;
+color:#071426;
+margin-top:8px
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:7px 0 13px;
+border-radius:8px;
+border:1px solid #45617f;
+background:#071426;
+color:white
+}
+
+label{
+font-weight:bold;
+font-size:14px
+}
+
+form{
+max-width:650px;
+margin:auto
+}
+
+.hidden{display:none!important}
+
+#modal{
+position:fixed;
+inset:0;
+background:#000e;
+z-index:5;
+display:none;
+align-items:center;
+justify-content:center;
+padding:12px
+}
+
+#modal img{
+max-width:95vw;
+max-height:78vh;
+object-fit:contain
+}
+
+#modal .inner{text-align:center}
+
+#count{
+color:var(--gold);
+font-size:24px;
+font-weight:bold
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+padding:25px
+}
+
+/* SHARED BUSINESS HIGHLIGHT */
+
+.card.business-highlight{
+border:3px solid var(--gold);
+box-shadow:0 0 22px rgba(255,215,0,.55);
+animation:businessGlow 1.5s ease-in-out infinite alternate
+}
+
+@keyframes businessGlow{
+from{box-shadow:0 0 8px rgba(255,215,0,.25)}
+to{box-shadow:0 0 24px rgba(255,215,0,.75)}
+}
+
+#sharedBusinessNotice{
+display:none;
+text-align:center;
+padding:17px;
+margin:15px 0;
+background:#183557;
+border:2px solid var(--gold);
+border-radius:13px
+}
+
+#sharedBusinessNotice.show{display:block}
+
+@media(max-width:500px){
+.wrap{padding:12px}
+.card img{height:200px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="gold">KULZZY RADIO NETWORK</div>
+<h1>BUSINESS CHAMPION</h1>
+<p>Promote your business. Get noticed. Become the Champion.</p>
+</header>
+
 <main class="wrap">
-<div class="notice"><h2 class="gold" id="competitionTitle">BUSINESS CHAMPION OF THE WEEK</h2><p id="competitionInfo" class="muted">Discover and support participating businesses.</p><p id="submissionNotice" class="gold"></p></div>
-<section class="box"><h2 class="gold">REGISTER YOUR BUSINESS</h2><p class="muted">Registration fee: <b class="gold">₦1,500</b>. Complete your details and pay securely through Bachs. Your flyer is published after payment verification.</p>
+
+<div class="notice">
+<h2 class="gold" id="competitionTitle">BUSINESS CHAMPION OF THE WEEK</h2>
+<p id="competitionInfo" class="muted">Discover and support participating businesses.</p>
+<p id="submissionNotice" class="gold"></p>
+</div>
+
+<div id="sharedBusinessNotice">
+<h2 class="gold">YOU ARE VIEWING A SHARED BUSINESS</h2>
+<p id="sharedBusinessName"></p>
+<p class="muted">Support this business by viewing and sharing its flyer.</p>
+</div>
+
+<section class="box">
+
+<h2 class="gold">REGISTER YOUR BUSINESS</h2>
+
+<p class="muted">
+Registration fee: <b class="gold">₦1,500</b>.
+Complete your details and pay securely through Bachs.
+Your flyer is published after payment verification.
+</p>
+
 <form id="registerForm" enctype="multipart/form-data">
-<label>Business name *</label><input name="business_name" required maxlength="120">
-<label>WhatsApp number *</label><input name="whatsapp_number" required placeholder="e.g. 2348012345678">
-<label>Other contact details</label><input name="contact_details" placeholder="Phone number or other contact">
-<label>Email address *</label><input name="email" type="email" required>
-<label>Business description</label><textarea name="description" rows="3"></textarea>
-<label>Advert or website link (optional)</label><input name="advertisement_url" type="url" placeholder="https://">
-<label>Business flyer / picture (JPG, PNG or WEBP; max 8MB) *</label><input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" required>
-<button id="payButton" type="submit">PAY ₦1,500 & REGISTER</button><p id="formMsg" class="muted"></p>
-</form></section>
-<section><h2 class="gold">PARTICIPATING BUSINESSES</h2><div id="businessGrid" class="grid"><p class="muted">Loading businesses...</p></div></section>
-<section class="box"><h2 class="gold">PREVIOUS CHAMPIONS</h2><div id="winners" class="grid"></div></section>
-</main><footer>© Kulzzy Radio Network · Celebrating Lives Everyday</footer>
-<div id="modal"><div class="inner"><p class="gold">VIEW THIS BUSINESS FLYER</p><img id="modalImg"><p id="count">5</p><p class="muted">Please keep the flyer open while your visit is verified.</p><button onclick="closeModal()">CLOSE</button></div></div>
+
+<label>Business name *</label>
+<input name="business_name" required maxlength="120">
+
+<label>WhatsApp number *</label>
+<input name="whatsapp_number" required placeholder="e.g. 2348012345678">
+
+<label>Other contact details</label>
+<input name="contact_details" placeholder="Phone number or other contact">
+
+<label>Email address *</label>
+<input name="email" type="email" required>
+
+<label>Business description</label>
+<textarea name="description" rows="3"></textarea>
+
+<label>Advert or website link (optional)</label>
+<input name="advertisement_url" type="url" placeholder="https://">
+
+<label>Business flyer / picture (JPG, PNG or WEBP; max 8MB) *</label>
+<input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<button id="payButton" type="submit">PAY ₦1,500 & REGISTER</button>
+
+<p id="formMsg" class="muted"></p>
+
+</form>
+</section>
+
+<section>
+<h2 class="gold">PARTICIPATING BUSINESSES</h2>
+<div id="businessGrid" class="grid">
+<p class="muted">Loading businesses...</p>
+</div>
+</section>
+
+<section class="box">
+<h2 class="gold">PREVIOUS CHAMPIONS</h2>
+<div id="winners" class="grid"></div>
+</section>
+
+</main>
+
+<footer>© Kulzzy Radio Network · Celebrating Lives Everyday</footer>
+
+<div id="modal">
+<div class="inner">
+<p class="gold">VIEW THIS BUSINESS FLYER</p>
+<img id="modalImg" alt="Business flyer">
+<p id="count">5</p>
+<p class="muted">Please keep the flyer open while your visit is verified.</p>
+<button onclick="closeModal()">CLOSE</button>
+</div>
+</div>
+
 <script>
+"use strict";
+
+/* CONNECTION SETTINGS */
+
 const API="https://kulzzy-business.donshangti2.workers.dev";
-const grid=document.getElementById("businessGrid"),msg=document.getElementById("formMsg");
-let currentSession=null,timer=null;
-function visitorKey(){let k=localStorage.getItem("kbc_visitor");if(!k){k=crypto.randomUUID();localStorage.setItem("kbc_visitor",k)}return k}
+
+const MAIN_APP_URL="https://kulzzy-radio-main-app.pages.dev/";
+
+const grid=document.getElementById("businessGrid");
+const msg=document.getElementById("formMsg");
+
+const sharedSlug=new URLSearchParams(location.search).get("business");
+
+let currentSession=null;
+let timer=null;
+let highlightedBusiness=null;
+let businessesLoaded=false;
+
+/* VISITOR IDENTIFICATION */
+
+function visitorKey(){
+    let k=localStorage.getItem("kbc_visitor");
+
+    if(!k){
+        k=crypto.randomUUID();
+        localStorage.setItem("kbc_visitor",k);
+    }
+
+    return k;
+}
+
+/* HTML SAFETY */
+
+function esc(s){
+    return String(s??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+/* LOAD PUBLIC BUSINESS INFORMATION */
+
 async function load(){
- try{const r=await fetch(API+"/api/public"),d=await r.json();if(!r.ok)throw Error(d.error);
- document.getElementById("submissionNotice").textContent=d.submissions_open?"BUSINESS REGISTRATION IS OPEN":"BUSINESS SUBMISSIONS ARE CURRENTLY CLOSED";
- document.getElementById("registerForm").classList.toggle("hidden",!d.submissions_open);
- if(d.competition){document.getElementById("competitionTitle").textContent=d.competition.title;document.getElementById("competitionInfo").textContent="Competition closes: "+new Date(d.competition.ends_at).toLocaleString()}
- grid.innerHTML="";
- if(!d.businesses.length)grid.innerHTML='<p class="muted">No approved businesses yet. Be the first to register.</p>';
- d.businesses.forEach((b,i)=>{const c=document.createElement("article");c.className="card";c.innerHTML=`<img src="${esc(b.image_url)}" alt="${esc(b.business_name)} flyer"><div class="cardbody"><div class="rank">RANK #${i+1} · ${Number(b.total_clicks)||0} VALID VIEWS</div><h3>${esc(b.business_name)}</h3><p class="muted">${esc(b.description||"")}</p><button onclick="openFlyer('${b.id}','${escAttr(b.image_url)}')">VIEW FLYER</button><button class="share" onclick="shareBiz('${escAttr(b.share_slug)}')">SHARE BUSINESS</button></div>`;c.querySelector("img").onclick=()=>openFlyer(b.id,b.image_url);grid.appendChild(c)});
- document.getElementById("winners").innerHTML=(d.winners||[]).map(w=>`<div class="card"><div class="cardbody"><h3>🏆 ${esc(w.business_name)}</h3><p class="muted">Winner · ${esc(w.winner_date||"")}</p><p class="gold">${w.total_clicks||0} valid views</p></div></div>`).join("")||'<p class="muted">Our champions will appear here.</p>';
- }catch(e){grid.innerHTML='<p class="muted">Unable to load businesses. Please refresh.</p>'}
+
+    try{
+
+        const r=await fetch(API+"/api/public");
+
+        const d=await r.json();
+
+        if(!r.ok) throw Error(d.error||"Unable to load businesses");
+
+        document.getElementById("submissionNotice").textContent=
+            d.submissions_open
+            ?"BUSINESS REGISTRATION IS OPEN"
+            :"BUSINESS SUBMISSIONS ARE CURRENTLY CLOSED";
+
+        document.getElementById("registerForm").classList.toggle(
+            "hidden",
+            !d.submissions_open
+        );
+
+        if(d.competition){
+
+            document.getElementById("competitionTitle").textContent=
+                d.competition.title;
+
+            document.getElementById("competitionInfo").textContent=
+                "Competition closes: "+
+                new Date(d.competition.ends_at).toLocaleString();
+        }
+
+        grid.innerHTML="";
+
+        if(!d.businesses.length){
+
+            grid.innerHTML=
+                '<p class="muted">No approved businesses yet. Be the first to register.</p>';
+
+        }
+
+        d.businesses.forEach((b,i)=>{
+
+            const c=document.createElement("article");
+
+            c.className="card";
+
+            c.dataset.businessId=String(b.id);
+            c.dataset.businessSlug=String(b.share_slug||"");
+
+            c.innerHTML=`
+                <img
+                    src="${esc(b.image_url)}"
+                    alt="${esc(b.business_name)} flyer"
+                >
+
+                <div class="cardbody">
+
+                    <div class="rank">
+                        RANK #${i+1} · ${Number(b.total_clicks)||0} VALID VIEWS
+                    </div>
+
+                    <h3>${esc(b.business_name)}</h3>
+
+                    <p class="muted">
+                        ${esc(b.description||"")}
+                    </p>
+
+                    <button class="viewFlyerButton" type="button">
+                        VIEW FLYER
+                    </button>
+
+                    <button class="share" type="button">
+                        SHARE BUSINESS
+                    </button>
+
+                </div>
+            `;
+
+            c.querySelector("img").onclick=()=>{
+                openFlyer(b.id,b.image_url);
+            };
+
+            c.querySelector(".viewFlyerButton").onclick=()=>{
+                openFlyer(b.id,b.image_url);
+            };
+
+            c.querySelector(".share").onclick=()=>{
+                shareBiz(b.share_slug);
+            };
+
+            grid.appendChild(c);
+
+        });
+
+        document.getElementById("winners").innerHTML=
+            (d.winners||[]).map(w=>`
+
+                <div class="card">
+                    <div class="cardbody">
+
+                        <h3>🏆 ${esc(w.business_name)}</h3>
+
+                        <p class="muted">
+                            Winner · ${esc(w.winner_date||"")}
+                        </p>
+
+                        <p class="gold">
+                            ${Number(w.total_clicks)||0} valid views
+                        </p>
+
+                    </div>
+                </div>
+
+            `).join("")||
+            '<p class="muted">Our champions will appear here.</p>';
+
+        businessesLoaded=true;
+
+        focusSharedBusiness();
+
+    }catch(e){
+
+        console.error("Business Champion loading error:",e);
+
+        grid.innerHTML=
+            '<p class="muted">Unable to load businesses. Please refresh.</p>';
+
+    }
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escAttr(s){return String(s??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
-async function shareBiz(slug){const link=location.origin+location.pathname+"?business="+encodeURIComponent(slug);try{await navigator.share({title:"Kulzzy Business Champion",url:link})}catch{await navigator.clipboard.writeText(link);alert("Business link copied.")}}
+
+/* FIND AND HIGHLIGHT THE SHARED BUSINESS */
+
+function focusSharedBusiness(){
+
+    if(!sharedSlug) return;
+
+    if(!businessesLoaded) return;
+
+    const cards=Array.from(
+        document.querySelectorAll(".card[data-business-slug]")
+    );
+
+    const target=cards.find(card=>
+        card.dataset.businessSlug===sharedSlug
+    );
+
+    const notice=document.getElementById("sharedBusinessNotice");
+
+    if(!target){
+
+        notice.classList.remove("show");
+
+        return;
+    }
+
+    if(highlightedBusiness===target) return;
+
+    cards.forEach(card=>{
+        card.classList.remove("business-highlight");
+    });
+
+    target.classList.add("business-highlight");
+
+    highlightedBusiness=target;
+
+    const name=target.querySelector("h3");
+
+    document.getElementById("sharedBusinessName").textContent=
+        name ? name.textContent : "Selected business";
+
+    notice.classList.add("show");
+
+    setTimeout(()=>{
+
+        target.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+    },500);
+
+}
+
+/* CREATE UNIQUE BUSINESS SHARE LINK */
+
+async function shareBiz(slug){
+
+    if(!slug){
+
+        alert("This business does not have a share link yet.");
+
+        return;
+    }
+
+    const link=
+        MAIN_APP_URL+
+        "?business="+
+        encodeURIComponent(slug);
+
+    const shareData={
+        title:"Kulzzy Business Champion",
+        text:"Support this business on Kulzzy Radio Network.",
+        url:link
+    };
+
+    try{
+
+        if(navigator.share){
+
+            await navigator.share(shareData);
+
+        }else{
+
+            throw new Error("Share unavailable");
+
+        }
+
+    }catch(error){
+
+        if(error.name==="AbortError") return;
+
+        try{
+
+            if(navigator.clipboard&&navigator.clipboard.writeText){
+
+                await navigator.clipboard.writeText(link);
+
+            }else{
+
+                const area=document.createElement("textarea");
+
+                area.value=link;
+
+                area.style.position="fixed";
+                area.style.opacity="0";
+
+                document.body.appendChild(area);
+
+                area.select();
+
+                const copied=document.execCommand("copy");
+
+                area.remove();
+
+                if(!copied) throw new Error("Copy failed");
+
+            }
+
+            alert("Business link copied successfully.");
+
+        }catch(copyError){
+
+            prompt("Copy this business link:",link);
+
+        }
+
+    }
+}
+
+/* OPEN BUSINESS FLYER */
+
 async function openFlyer(id,url){
- document.getElementById("modal").style.display="flex";document.getElementById("modalImg").src=url;
- let n=5;document.getElementById("count").textContent=n;
- try{const r=await fetch(API+"/api/click/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business_id:id,visitor_key:visitorKey()})});const d=await r.json();currentSession=d.session_id||null;if(!r.ok)currentSession=null}catch{currentSession=null}
- clearInterval(timer);timer=setInterval(async()=>{n--;document.getElementById("count").textContent=n>0?n:"Verifying...";if(n<=0){clearInterval(timer);if(currentSession){try{const r=await fetch(API+"/api/click/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:currentSession})});const d=await r.json();document.getElementById("count").textContent=d.counted?"VISIT COUNTED":(d.error||"Visit not counted");if(d.counted)setTimeout(load,700)}catch{document.getElementById("count").textContent="Could not verify visit"}}else document.getElementById("count").textContent="Visit not eligible"}},1000)
+
+    clearInterval(timer);
+
+    currentSession=null;
+
+    document.getElementById("modal").style.display="flex";
+
+    document.getElementById("modalImg").src=url;
+
+    document.getElementById("count").textContent="5";
+
+    let n=5;
+
+    try{
+
+        const r=await fetch(API+"/api/click/start",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                business_id:id,
+                visitor_key:visitorKey()
+            })
+
+        });
+
+        const d=await r.json();
+
+        if(!r.ok){
+
+            throw Error(d.error||"Unable to start visit verification");
+
+        }
+
+        currentSession=d.session_id||d.sessionId||null;
+
+        if(d.already_counted){
+
+            document.getElementById("count").textContent=
+                "VISIT ALREADY COUNTED";
+
+            return;
+        }
+
+        if(!currentSession){
+
+            document.getElementById("count").textContent=
+                d.error||"Visit not eligible";
+
+            return;
+        }
+
+    }catch(error){
+
+        console.error("Click start error:",error);
+
+        document.getElementById("count").textContent=
+            error.message||"Visit not eligible";
+
+        return;
+
+    }
+
+    timer=setInterval(async()=>{
+
+        n--;
+
+        document.getElementById("count").textContent=
+            n>0?n:"Verifying...";
+
+        if(n<=0){
+
+            clearInterval(timer);
+
+            const session=currentSession;
+
+            currentSession=null;
+
+            if(!session){
+
+                document.getElementById("count").textContent=
+                    "Visit not eligible";
+
+                return;
+            }
+
+            try{
+
+                const r=await fetch(API+"/api/click/complete",{
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify({
+                        session_id:session
+                    })
+
+                });
+
+                const d=await r.json();
+
+                const counted=
+                    d.counted===true||
+                    d.success===true;
+
+                document.getElementById("count").textContent=
+                    counted
+                    ?"VISIT COUNTED"
+                    :(d.error||"Visit not counted");
+
+                if(counted){
+
+                    setTimeout(load,700);
+
+                }
+
+            }catch(error){
+
+                console.error("Click verification error:",error);
+
+                document.getElementById("count").textContent=
+                    "Could not verify visit";
+
+            }
+
+        }
+
+    },1000);
+
 }
-function closeModal(){clearInterval(timer);document.getElementById("modal").style.display="none";document.getElementById("modalImg").src=""}
-document.getElementById("registerForm").addEventListener("submit",async e=>{e.preventDefault();const btn=document.getElementById("payButton");btn.disabled=true;msg.textContent="Preparing secure payment...";try{const r=await fetch(API+"/api/register",{method:"POST",body:new FormData(e.target)});const d=await r.json();if(!r.ok)throw Error(d.error||"Unable to start payment");location.href=d.checkout_url}catch(err){msg.textContent=err.message;btn.disabled=false}});
-load();setInterval(load,30000);
-</script></body></html>
+
+/* CLOSE FLYER */
+
+function closeModal(){
+
+    clearInterval(timer);
+
+    currentSession=null;
+
+    document.getElementById("modal").style.display="none";
+
+    document.getElementById("modalImg").src="";
+
+}
+
+/* REGISTRATION AND PAYMENT */
+
+document.getElementById("registerForm").addEventListener(
+    "submit",
+    async e=>{
+
+        e.preventDefault();
+
+        const btn=document.getElementById("payButton");
+
+        btn.disabled=true;
+
+        msg.textContent="Preparing secure payment...";
+
+        try{
+
+            const r=await fetch(API+"/api/register",{
+
+                method:"POST",
+
+                body:new FormData(e.target)
+
+            });
+
+            const d=await r.json();
+
+            if(!r.ok){
+
+                throw Error(d.error||"Unable to start payment");
+
+            }
+
+            if(!d.checkout_url){
+
+                throw Error("Payment link was not returned.");
+
+            }
+
+            location.href=d.checkout_url;
+
+        }catch(error){
+
+            msg.textContent=error.message;
+
+            btn.disabled=false;
+
+        }
+
+    }
+);
+
+/* INITIAL LOAD AND AUTOMATIC REFRESH */
+
+load();
+
+setInterval(load,30000);
+
+</script>
+
+</body>
+</html>
