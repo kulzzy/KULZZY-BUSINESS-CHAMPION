@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Kulzzy Business Champion Admin</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Kulzzy Business Champion Admin</title>
 <style>
 :root{--n:#071426;--p:#102542;--g:#ffd700;--m:#bdc9d8}*{box-sizing:border-box}body{margin:0;background:var(--n);color:white;font:15px Arial}header{padding:20px;text-align:center;border-bottom:2px solid var(--g)}h1,h2{color:var(--g)}main{max-width:1100px;margin:auto;padding:16px}.panel,.card{background:var(--p);border:1px solid #294563;border-radius:12px;padding:16px;margin:12px 0}input{padding:12px;width:100%;margin:8px 0;background:var(--n);color:white;border:1px solid #45617f;border-radius:7px}button{background:var(--g);color:var(--n);font-weight:bold;border:0;border-radius:7px;padding:10px 13px;margin:4px;cursor:pointer}.danger{background:#ef7777}.muted{color:var(--m)}.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.card img{width:100%;max-width:260px;max-height:180px;object-fit:contain;display:block}.pill{color:var(--g)}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{padding:9px;border-bottom:1px solid #345;text-align:left;white-space:nowrap}
 </style></head><body><header><h1>KULZZY BUSINESS CHAMPION</h1><p class="muted">ADMIN CONTROL PANEL</p></header><main>
@@ -18,12 +17,27 @@ const API="https://kulzzy-business.donshangti2.workers.dev";let token=sessionSto
 async function call(path,method="GET",data){const r=await fetch(API+path,{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:data?JSON.stringify(data):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
 async function login(){token=document.getElementById("password").value;try{await refresh();sessionStorage.setItem("kbc_admin",token);document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden")}catch(e){document.getElementById("loginMsg").textContent=e.message;token=""}}
 function logout(){sessionStorage.removeItem("kbc_admin");token="";location.reload()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function formatPaymentAmount(payment){
+const currency=String(payment.currency||"NGN").toUpperCase();
+const amount=Number(payment.amount||0)/100;
+
+if(currency==="USD"){
+    return "$"+amount.toFixed(2)+" USD";
+}
+
+if(currency==="NGN"){
+    return "₦"+amount.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2})+" NGN";
+}
+
+return amount.toFixed(2)+" "+esc(currency);
+
+}
+
 async function refresh(){const d=await call("/api/admin/data");document.getElementById("submissionState").textContent=d.submissions_open?"SUBMISSIONS ARE OPEN":"SUBMISSIONS ARE CLOSED";
-document.getElementById("businesses").innerHTML=d.businesses.map(b=>`<article class="card"><div class="row"><div><img src="${esc(b.image_url)}"><h3>${esc(b.business_name)}</h3><p class="muted">${esc(b.whatsapp_number)} · ${esc(b.contact_details)}</p><p class="muted">${esc(b.description)}</p><p class="pill">Payment ID: ${esc(b.payment_id||"")}</p><p>${b.is_active?"ACTIVE":"HIDDEN"} ${b.is_deleted?"· DELETED":""}</p><a style="color:#ffd700" href="${esc(b.image_url)}" target="_blank">OPEN FLYER</a></div><div><button onclick="toggle('${b.id}',${b.is_active?0:1})">${b.is_active?"HIDE":"ACTIVATE"}</button><button class="danger" onclick="removeBiz('${b.id}')">DELETE</button><p><a style="color:#ffd700" href="${location.origin.replace(/\/$/,'')}/?business=${encodeURIComponent(b.share_slug||'')}" target="_blank">PUBLIC SHARE LINK</a></p></div></div></article>`).join("")||'<p class="muted">No submissions yet.</p>';
-document.getElementById("payments").innerHTML="<table><tr><th>Business</th><th>Amount</th><th>Status</th><th>Reference</th></tr>"+d.payments.map(p=>`<tr><td>${esc(p.customer_name)}</td><td>₦${(Number(p.amount)/100).toLocaleString()}</td><td>${esc(p.payment_status)}</td><td>${esc(p.payment_reference)}</td></tr>`).join("")+"</table>";
-document.getElementById("clicks").innerHTML="<table><tr><th>Business</th><th>Visitor</th><th>Date</th></tr>"+d.clicks.map(c=>`<tr><td>${esc(c.business_name)}</td><td>${esc(c.visitor_key).slice(0,14)}…</td><td>${esc(c.clicked_at)}</td></tr>`).join("")+"</table>";
-document.getElementById("winners").innerHTML=d.winners.map(w=>`<p>🏆 ${esc(w.business_name)} — ${w.total_clicks} valid views — ${esc(w.winner_date)}</p>`).join("")||"No winners declared yet."}
+document.getElementById("businesses").innerHTML=d.businesses.map(b=>"<article class="card"><div class="row"><div><img src="${esc(b.image_url)}"><h3>${esc(b.business_name)}</h3><p class="muted">${esc(b.whatsapp_number)} · ${esc(b.contact_details)}</p><p class="muted">${esc(b.description)}</p><p class="pill">Payment ID: ${esc(b.payment_id||"")}</p><p>${b.is_active?"ACTIVE":"HIDDEN"} ${b.is_deleted?"· DELETED":""}</p><a style="color:#ffd700" href="${esc(b.image_url)}" target="_blank">OPEN FLYER</a></div><div><button onclick="toggle('${b.id}',${b.is_active?0:1})">${b.is_active?"HIDE":"ACTIVATE"}</button><button class="danger" onclick="removeBiz('${b.id}')">DELETE</button><p><a style="color:#ffd700" href="${location.origin.replace(/\/$/,'')}/?business=${encodeURIComponent(b.share_slug||'')}" target="_blank">PUBLIC SHARE LINK</a></p></div></div></article>").join("")||'<p class="muted">No submissions yet.</p>';
+document.getElementById("payments").innerHTML="<table><tr><th>Business</th><th>Amount</th><th>Currency</th><th>Status</th><th>Reference</th></tr>"+d.payments.map(p=>"<tr><td>${esc(p.customer_name)}</td><td>${formatPaymentAmount(p)}</td><td>${esc((p.currency||"NGN").toUpperCase())}</td><td>${esc(p.payment_status)}</td><td>${esc(p.payment_reference)}</td></tr>").join("")+"</table>";
+document.getElementById("clicks").innerHTML="<table><tr><th>Business</th><th>Visitor</th><th>Date</th></tr>"+d.clicks.map(c=>"<tr><td>${esc(c.business_name)}</td><td>${esc(c.visitor_key).slice(0,14)}…</td><td>${esc(c.clicked_at)}</td></tr>").join("")+"</table>";
+document.getElementById("winners").innerHTML=d.winners.map(w=>"<p>🏆 ${esc(w.business_name)} — ${w.total_clicks} valid views — ${esc(w.winner_date)}</p>").join("")||"No winners declared yet."}
 async function setSubmissions(open){try{await call("/api/admin/submissions","POST",{open});await refresh()}catch(e){alert(e.message)}}
 async function toggle(id,active){try{await call("/api/admin/business","PATCH",{id,active:!!active});await refresh()}catch(e){alert(e.message)}}
 async function removeBiz(id){if(!confirm("Delete this business submission?"))return;try{await call("/api/admin/business","DELETE",{id});await refresh()}catch(e){alert(e.message)}}
