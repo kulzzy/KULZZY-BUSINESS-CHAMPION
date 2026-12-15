@@ -1,12 +1,9 @@
-<!doctype html>
-<html lang="en">
+<!doctype html><html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>Kulzzy Business Champion</title>
-
-<style>
+<title>Kulzzy Business Champion</title><style>
 :root{
 --navy:#071426;
 --panel:#102542;
@@ -122,7 +119,7 @@ color:#071426;
 margin-top:8px
 }
 
-input,textarea{
+input,textarea,select{
 width:100%;
 padding:12px;
 margin:7px 0 13px;
@@ -204,44 +201,30 @@ border-radius:13px
 .wrap{padding:12px}
 .card img{height:200px}
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
 <div class="gold">KULZZY RADIO NETWORK</div>
 <h1>BUSINESS CHAMPION</h1>
 <p>Promote your business. Get noticed. Become the Champion.</p>
-</header>
-
-<main class="wrap">
-
-<div class="notice">
+</header><main class="wrap"><div class="notice">
 <h2 class="gold" id="competitionTitle">BUSINESS CHAMPION OF THE WEEK</h2>
 <p id="competitionInfo" class="muted">Discover and support participating businesses.</p>
 <p id="submissionNotice" class="gold"></p>
-</div>
-
-<div id="sharedBusinessNotice">
+</div><div id="sharedBusinessNotice">
 <h2 class="gold">YOU ARE VIEWING A SHARED BUSINESS</h2>
 <p id="sharedBusinessName"></p>
 <p class="muted">Support this business by viewing and sharing its flyer.</p>
-</div>
-
-<section class="box">
-
-<h2 class="gold">REGISTER YOUR BUSINESS</h2>
-
-<p class="muted">
-Registration fee: <b class="gold">₦1,500</b>.
-Complete your details and pay securely through Bachs.
+</div><section class="box"><h2 class="gold">REGISTER YOUR BUSINESS</h2><p class="muted">
+Select your country to see the correct registration fee.
 Your flyer is published after payment verification.
-</p>
+</p><p class="gold">
+Registration fee:
+<strong id="registrationPrice">₦1,000 NGN</strong>
+</p><form id="registerForm" enctype="multipart/form-data"><label>Country *</label>
+<select name="country" id="countrySelect" required>
 
-<form id="registerForm" enctype="multipart/form-data">
-
-<label>Business name *</label>
+<option value="Nigeria" selected>Nigeria — ₦1,000 NGN</option>
+<option value="International">Outside Nigeria — $1 USD</option>
+</select><label>Business name *</label>
 <input name="business_name" required maxlength="120">
 
 <label>WhatsApp number *</label>
@@ -254,38 +237,25 @@ Your flyer is published after payment verification.
 <input name="email" type="email" required>
 
 <label>Business description</label>
-<textarea name="description" rows="3"></textarea>
 
-<label>Advert or website link (optional)</label>
+<textarea name="description" rows="3"></textarea><label>Advert or website link (optional)</label>
 <input name="advertisement_url" type="url" placeholder="https://">
 
 <label>Business flyer / picture (JPG, PNG or WEBP; max 8MB) *</label>
 <input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" required>
 
-<button id="payButton" type="submit">PAY ₦1,500 & REGISTER</button>
+<button id="payButton" type="submit">PAY ₦1,000 & REGISTER</button>
 
-<p id="formMsg" class="muted"></p>
-
-</form>
-</section>
-
-<section>
+<p id="formMsg" class="muted"></p></form>
+</section><section>
 <h2 class="gold">PARTICIPATING BUSINESSES</h2>
 <div id="businessGrid" class="grid">
 <p class="muted">Loading businesses...</p>
 </div>
-</section>
-
-<section class="box">
+</section><section class="box">
 <h2 class="gold">PREVIOUS CHAMPIONS</h2>
 <div id="winners" class="grid"></div>
-</section>
-
-</main>
-
-<footer>© Kulzzy Radio Network · Celebrating Lives Everyday</footer>
-
-<div id="modal">
+</section></main><footer>© Kulzzy Radio Network · Celebrating Lives Everyday</footer><div id="modal">
 <div class="inner">
 <p class="gold">VIEW THIS BUSINESS FLYER</p>
 <img id="modalImg" alt="Business flyer">
@@ -293,9 +263,7 @@ Your flyer is published after payment verification.
 <p class="muted">Please keep the flyer open while your visit is verified.</p>
 <button onclick="closeModal()">CLOSE</button>
 </div>
-</div>
-
-<script>
+</div><script>
 "use strict";
 
 /* CONNECTION SETTINGS */
@@ -313,6 +281,36 @@ let currentSession=null;
 let timer=null;
 let highlightedBusiness=null;
 let businessesLoaded=false;
+
+/* REGISTRATION CURRENCY AND PRICE */
+
+const countrySelect=document.getElementById("countrySelect");
+const registrationPrice=document.getElementById("registrationPrice");
+const payButton=document.getElementById("payButton");
+
+function updateRegistrationPrice(){
+
+    const isNigeria=countrySelect.value==="Nigeria";
+
+    if(isNigeria){
+
+        registrationPrice.textContent="₦1,000 NGN";
+
+        payButton.textContent="PAY ₦1,000 & REGISTER";
+
+    }else{
+
+        registrationPrice.textContent="$1 USD";
+
+        payButton.textContent="PAY $1 USD & REGISTER";
+
+    }
+
+}
+
+countrySelect.addEventListener("change",updateRegistrationPrice);
+
+updateRegistrationPrice();
 
 /* VISITOR IDENTIFICATION */
 
@@ -811,7 +809,5 @@ load();
 
 setInterval(load,30000);
 
-</script>
-
-</body>
+</script></body>
 </html>
