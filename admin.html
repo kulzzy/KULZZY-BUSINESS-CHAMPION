@@ -13,35 +13,181 @@
 <button onclick="logout()">LOG OUT</button>
 </div></main>
 <script>
-const API="https://kulzzy-business.donshangti2.workers.dev";let token=sessionStorage.getItem("kbc_admin")||"";
-async function call(path,method="GET",data){const r=await fetch(API+path,{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:data?JSON.stringify(data):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
-async function login(){token=document.getElementById("password").value;try{await refresh();sessionStorage.setItem("kbc_admin",token);document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden")}catch(e){document.getElementById("loginMsg").textContent=e.message;token=""}}
-function logout(){sessionStorage.removeItem("kbc_admin");token="";location.reload()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function formatPaymentAmount(payment){
-const currency=String(payment.currency||"NGN").toUpperCase();
-const amount=Number(payment.amount||0)/100;
-
-if(currency==="USD"){
-    return "$"+amount.toFixed(2)+" USD";
+const API="https://kulzzy-business.donshangti2.workers.dev";let token=sessionStorage.getItem("kbc_admin")||"";async function call(path,method="GET",data){
+const r=await fetch(API+path,{
+method,
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+body:data?JSON.stringify(data):undefined
+});
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"Request failed");
+return d
 }
 
-if(currency==="NGN"){
-    return "₦"+amount.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2})+" NGN";
+async function login(){
+token=document.getElementById("password").value;
+try{
+await refresh();
+sessionStorage.setItem("kbc_admin",token);
+document.getElementById("login").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden")
+}catch(e){
+document.getElementById("loginMsg").textContent=e.message;
+token=""
+}
 }
 
-return amount.toFixed(2)+" "+esc(currency);
+function logout(){
+sessionStorage.removeItem("kbc_admin");
+token="";
+location.reload()
+}
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&",
+"<":"<",
+">":">",
+'"':""",
+"'":"'"
+}[c]))
+}
+
+/* DISPLAY PAYMENT USING ITS ACTUAL CURRENCY */
+
+function formatPayment(p){
+
+const currency=String(p.currency||"NGN").toUpperCase();
+
+const amount=Number(p.amount||0)/100;
+
+const symbol=currency==="USD"?"$":
+currency==="NGN"?"₦":currency+" ";
+
+return symbol+amount.toLocaleString(undefined,{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})+" "+currency;
 
 }
 
-async function refresh(){const d=await call("/api/admin/data");document.getElementById("submissionState").textContent=d.submissions_open?"SUBMISSIONS ARE OPEN":"SUBMISSIONS ARE CLOSED";
-document.getElementById("businesses").innerHTML=d.businesses.map(b=>"<article class="card"><div class="row"><div><img src="${esc(b.image_url)}"><h3>${esc(b.business_name)}</h3><p class="muted">${esc(b.whatsapp_number)} · ${esc(b.contact_details)}</p><p class="muted">${esc(b.description)}</p><p class="pill">Payment ID: ${esc(b.payment_id||"")}</p><p>${b.is_active?"ACTIVE":"HIDDEN"} ${b.is_deleted?"· DELETED":""}</p><a style="color:#ffd700" href="${esc(b.image_url)}" target="_blank">OPEN FLYER</a></div><div><button onclick="toggle('${b.id}',${b.is_active?0:1})">${b.is_active?"HIDE":"ACTIVATE"}</button><button class="danger" onclick="removeBiz('${b.id}')">DELETE</button><p><a style="color:#ffd700" href="${location.origin.replace(/\/$/,'')}/?business=${encodeURIComponent(b.share_slug||'')}" target="_blank">PUBLIC SHARE LINK</a></p></div></div></article>").join("")||'<p class="muted">No submissions yet.</p>';
-document.getElementById("payments").innerHTML="<table><tr><th>Business</th><th>Amount</th><th>Currency</th><th>Status</th><th>Reference</th></tr>"+d.payments.map(p=>"<tr><td>${esc(p.customer_name)}</td><td>${formatPaymentAmount(p)}</td><td>${esc((p.currency||"NGN").toUpperCase())}</td><td>${esc(p.payment_status)}</td><td>${esc(p.payment_reference)}</td></tr>").join("")+"</table>";
-document.getElementById("clicks").innerHTML="<table><tr><th>Business</th><th>Visitor</th><th>Date</th></tr>"+d.clicks.map(c=>"<tr><td>${esc(c.business_name)}</td><td>${esc(c.visitor_key).slice(0,14)}…</td><td>${esc(c.clicked_at)}</td></tr>").join("")+"</table>";
-document.getElementById("winners").innerHTML=d.winners.map(w=>"<p>🏆 ${esc(w.business_name)} — ${w.total_clicks} valid views — ${esc(w.winner_date)}</p>").join("")||"No winners declared yet."}
-async function setSubmissions(open){try{await call("/api/admin/submissions","POST",{open});await refresh()}catch(e){alert(e.message)}}
-async function toggle(id,active){try{await call("/api/admin/business","PATCH",{id,active:!!active});await refresh()}catch(e){alert(e.message)}}
-async function removeBiz(id){if(!confirm("Delete this business submission?"))return;try{await call("/api/admin/business","DELETE",{id});await refresh()}catch(e){alert(e.message)}}
-async function createCompetition(){try{await call("/api/admin/competition","POST",{title:document.getElementById("title").value,starts_at:new Date(document.getElementById("start").value).toISOString(),ends_at:new Date(document.getElementById("end").value).toISOString()});document.getElementById("compMsg").textContent="Competition created.";await refresh()}catch(e){document.getElementById("compMsg").textContent=e.message}}
-async function declareWinner(){if(!confirm("Declare the current leaderboard leader as winner and close this competition?"))return;try{const d=await call("/api/admin/declare-winner","POST",{});alert("Winner: "+d.winner.business_name);await refresh()}catch(e){alert(e.message)}}
-if(token){refresh().then(()=>{document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden")}).catch(()=>{token=""})}
-</script></body></html>
+async function refresh(){
+
+const d=await call("/api/admin/data");
+
+document.getElementById("submissionState").textContent=
+d.submissions_open?"SUBMISSIONS ARE OPEN":"SUBMISSIONS ARE CLOSED";
+
+document.getElementById("businesses").innerHTML=d.businesses.map(b=>`
+
+<article class="card">
+<div class="row">
+<div>
+<img src="${esc(b.image_url)}">
+<h3>${esc(b.business_name)}</h3>
+<p class="muted">${esc(b.whatsapp_number)} · ${esc(b.contact_details)}</p>
+<p class="muted">${esc(b.description)}</p>
+<p class="pill">Payment ID: ${esc(b.payment_id||"")}</p>
+<p>${b.is_active?"ACTIVE":"HIDDEN"} ${b.is_deleted?"· DELETED":""}</p>
+<a style="color:#ffd700" href="${esc(b.image_url)}" target="_blank">OPEN FLYER</a>
+</div>
+<div>
+<button onclick="toggle('${b.id}',${b.is_active?0:1})">${b.is_active?"HIDE":"ACTIVATE"}</button>
+<button class="danger" onclick="removeBiz('${b.id}')">DELETE</button>
+<p><a style="color:#ffd700" href="${location.origin.replace(/\/$/,'')}/?business=${encodeURIComponent(b.share_slug||'')}" target="_blank">PUBLIC SHARE LINK</a></p>
+</div>
+</div>
+</article>
+`).join("")||'<p class="muted">No submissions yet.</p>';/* RECENT PAYMENTS — NAIRA AND DOLLAR */
+
+document.getElementById("payments").innerHTML=
+"<table><tr><th>Business</th><th>Amount</th><th>Currency</th><th>Status</th><th>Reference</th></tr>"+
+d.payments.map(p=>`
+
+<tr>
+<td>${esc(p.customer_name)}</td>
+<td>${esc(formatPayment(p))}</td>
+<td>${esc(String(p.currency||"NGN").toUpperCase())}</td>
+<td>${esc(p.payment_status)}</td>
+<td>${esc(p.payment_reference)}</td>
+</tr>
+`).join("")+
+"</table>";document.getElementById("clicks").innerHTML=
+"<table><tr><th>Business</th><th>Visitor</th><th>Date</th></tr>"+
+d.clicks.map(c=>`
+
+<tr>
+<td>${esc(c.business_name)}</td>
+<td>${esc(c.visitor_key).slice(0,14)}…</td>
+<td>${esc(c.clicked_at)}</td>
+</tr>
+`).join("")+
+"</table>";document.getElementById("winners").innerHTML=
+d.winners.map(w=>`
+
+<p>🏆 ${esc(w.business_name)} — ${w.total_clicks} valid views — ${esc(w.winner_date)}</p>
+`).join("")||"No winners declared yet."
+}async function setSubmissions(open){
+try{
+await call("/api/admin/submissions","POST",{open});
+await refresh()
+}catch(e){
+alert(e.message)
+}
+}
+
+async function toggle(id,active){
+try{
+await call("/api/admin/business","PATCH",{id,active:!!active});
+await refresh()
+}catch(e){
+alert(e.message)
+}
+}
+
+async function removeBiz(id){
+if(!confirm("Delete this business submission?"))return;
+try{
+await call("/api/admin/business","DELETE",{id});
+await refresh()
+}catch(e){
+alert(e.message)
+}
+}
+
+async function createCompetition(){
+try{
+await call("/api/admin/competition","POST",{
+title:document.getElementById("title").value,
+starts_at:new Date(document.getElementById("start").value).toISOString(),
+ends_at:new Date(document.getElementById("end").value).toISOString()
+});
+document.getElementById("compMsg").textContent="Competition created.";
+await refresh()
+}catch(e){
+document.getElementById("compMsg").textContent=e.message
+}
+}
+
+async function declareWinner(){
+if(!confirm("Declare the current leaderboard leader as winner and close this competition?"))return;
+try{
+const d=await call("/api/admin/declare-winner","POST",{});
+alert("Winner: "+d.winner.business_name);
+await refresh()
+}catch(e){
+alert(e.message)
+}
+}
+
+if(token){
+refresh().then(()=>{
+document.getElementById("login").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden")
+}).catch(()=>{
+token=""
+})
+}
+</script>
+</body>
+</html>
